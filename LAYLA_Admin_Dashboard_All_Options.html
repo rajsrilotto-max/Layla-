@@ -1,0 +1,260 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LAYLA Admin</title>
+<style>
+:root{--bg:#fffafa;--panel:#fff;--pink:#fff1f3;--pink2:#f7dde2;--ink:#514747;--muted:#988d8d;--line:#f0e2e5;--accent:#d98fa0;--accent-dark:#a96e7d;--danger:#b94f5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.head{padding:13px 18px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.brand{font:500 25px Georgia,serif;letter-spacing:3px;color:#76545d}
+.login{max-width:390px;margin:9vh auto;background:#fff;padding:24px;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 35px #74545d0d}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 58px)}
+aside{background:#fff7f8;padding:13px;border-right:1px solid var(--line)}
+aside button{display:block;width:100%;text-align:left;color:var(--ink);background:transparent;border:0;padding:12px 13px;border-radius:11px;margin:3px 0;font-size:13px}
+aside button.active,aside button:hover{background:var(--pink);color:#805865}
+.main{padding:22px;min-width:0;max-width:1200px;width:100%;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #76545d08}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field,textarea.field,select.field{width:100%;padding:11px 12px;border:1px solid #eadde0;border-radius:10px;margin:5px 0;background:#fff;color:var(--ink);font:13px inherit}
+.field:focus{outline:2px solid #f4dce2;border-color:var(--accent)}
+.btn{background:#d99aaa;color:#fff;border:0;border-radius:999px;padding:10px 17px;margin:4px 3px 4px 0;font-size:12px;font-weight:600;cursor:pointer}
+.alt{background:var(--pink);color:#805865;border:1px solid var(--pink2)}
+.danger{background:#fff0f1;color:var(--danger);border:1px solid #f1d5d9}
+h1,h2,h3{font-weight:500;letter-spacing:-.2px}h2{font-size:22px;margin:4px 0 16px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:11px 0}
+.hidden{display:none}.note{background:var(--pink);border:1px solid var(--pink2);padding:11px;border-radius:10px;font-size:12px;color:#765d63}
+.muted{color:var(--muted);font-size:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px}
+.stat strong{display:block;font-size:25px;font-weight:500;color:#805865;margin-top:7px}
+.section-title{font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin:18px 0 8px}
+@media(max-width:650px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;gap:3px;border-right:0;border-bottom:1px solid var(--line);padding:7px}aside button{white-space:nowrap;width:auto;flex:0 0 auto;padding:10px 12px}.grid{grid-template-columns:1fr}.main{padding:13px}.head{padding:11px 14px}}
+
+:root{--bg:#fff8fa;--panel:#fff;--pink:#fff0f3;--pink2:#f2d9e0;--ink:#442a35;--muted:#927e86;--line:#eadde2;--accent:#a94f70;--accent-dark:#74324e}
+body{background:linear-gradient(135deg,#fff9fb,#f9eef2);font-family:Inter,Roboto,Arial,sans-serif}
+.head{background:#fff9fbef;backdrop-filter:blur(12px)}
+.brand{color:#74324e;font-weight:600}
+.layout{grid-template-columns:245px minmax(0,1fr)}
+aside{background:linear-gradient(180deg,#482536,#321a29);border:0;padding:16px 12px}
+aside button{color:#f9eaf0;border-radius:12px;padding:12px}
+aside button.active,aside button:hover{background:#a94f70;color:#fff}
+.main{max-width:1450px;padding:22px}
+.card,.stat{border-color:#efdee4;border-radius:18px;box-shadow:0 8px 25px #6e3a4b0b}
+.btn{background:#8e3f5d;border-radius:11px;padding:11px 16px}
+.alt{background:#fff0f3;color:#81465b;border:1px solid #efd5df}
+.field{border-radius:11px;border-color:#ead8df;padding:12px}
+@media(max-width:650px){.layout{display:flex;flex-direction:column}aside{display:flex;overflow-x:auto;position:sticky;top:54px;z-index:8;white-space:nowrap;padding:8px;gap:5px}aside button{flex:0 0 auto;width:auto;padding:10px 12px}.main{padding:12px}.grid{grid-template-columns:1fr}.login{margin:7vh 14px}}
+
+.category-actions{display:flex;gap:5px;flex-wrap:wrap}
+select.field{appearance:auto;background:#fff}
+
+/* Dashboard home: every permitted admin module visible as a clickable tile */
+.dash-welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.dash-eyebrow{font-size:10px;letter-spacing:1.8px;color:#a56a81;font-weight:700}
+.dash-welcome h2{margin:6px 0 3px;font-size:25px;color:#442a35}
+.dash-welcome p{margin:0;font-size:12px}
+.role-pill{background:#f8e8ee;color:#80465d;padding:8px 11px;border-radius:30px;font-size:10px;font-weight:700}
+.dash-stats{margin-bottom:22px}
+.dash-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}
+.dash-section-title h3{margin:0;color:#442a35;font-size:17px;font-weight:600}
+.dash-section-title span{font-size:11px;color:#927e86}
+.dashboard-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dashboard-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;min-height:148px;padding:16px;background:#fff;border:1px solid #efdee4;border-radius:17px;box-shadow:0 7px 20px #6e3a4b09;cursor:pointer;color:#442a35}
+.dashboard-card:active{transform:scale(.985)}
+.dashboard-icon{width:38px;height:38px;border-radius:12px;background:#fff0f3;color:#914c68;display:grid;place-items:center}
+.dash-symbol{font-style:normal;font-size:10px;font-weight:700;letter-spacing:-.5px}
+.dashboard-card-title{font-size:14px;font-weight:700}
+.dashboard-card-desc{font-size:11px;line-height:1.45;color:#927e86}
+.dashboard-open{font-size:11px;color:#a34f70;font-weight:700;margin-top:auto}
+.dash-note{margin-top:16px}
+@media(min-width:900px){.dashboard-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.dashboard-cards{gap:9px}.dashboard-card{padding:12px;min-height:145px}.dash-welcome h2{font-size:21px}.role-pill{font-size:9px}}
+</style></head><body>
+<header class="head"><div class="brand">LAYLA <small style="display:block;font:11px Arial;color:#48372d">Admin Panel</small></div><span id="state">Not signed in</span></header>
+<div id="loginBox" class="login"><h2>Admin Login</h2><p class="note">Sign in using the admin account created in Firebase Authentication → Email/Password.</p><input id="email" class="field" type="email" placeholder="Admin email"><input id="password" class="field" type="password" placeholder="Password"><button class="btn" onclick="login()">Sign in</button><div id="msg" class="muted"></div></div>
+<div class="layout hidden" id="app"><aside>
+<button class="active" onclick="tab('dashboard',this)">⌂ Dashboard</button><button onclick="tab('products',this)">▣ Products</button><button onclick="tab('categories',this)">▦ Categories</button><button onclick="tab('banners',this)">▧ Banners</button><button onclick="tab('stories',this)">▷ Stories & Videos</button><button onclick="tab('offers',this)">◇ Offers</button><button onclick="tab('orders',this)">Orders</button><button onclick="tab('customers',this)">Customers</button><button onclick="tab('content',this)">Pages & FAQ</button><button onclick="tab('users',this)">Staff & Sellers</button><button onclick="tab('settings',this)">Settings</button><button onclick="logout()">Logout</button>
+</aside><main id="content" class="main"></main></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA6Ad1kLGH5x-PiA2bKp71rvzcE-_gKfQI",
+  authDomain: "layla-f73a3.firebaseapp.com",
+  databaseURL: "https://layla-f73a3-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "layla-f73a3",
+  storageBucket: "layla-f73a3.firebasestorage.app",
+  messagingSenderId: "589783930662",
+  appId: "1:589783930662:web:d26fce7db047c141a913e7",
+  measurementId: "G-QFNJY5GK6C"
+};
+const ADMIN_UID='rdTPX7QY1ERcMwoYByV4cMbZue13';
+const STARTER_PRODUCTS=[{"id":"demo-facewash","name":"Gentle Botanical Face Wash","category":"Face Wash","price":399,"mrp":499,"stock":24,"lowStock":3,"image":"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":["Oily","Combination","Normal"],"best":true,"newLaunch":false,"active":true},{"id":"demo-facecream","name":"Cica Comfort Face Cream","category":"Face Cream","price":699,"mrp":899,"stock":18,"lowStock":3,"image":"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":["Dry","Normal","Sensitive"],"best":true,"newLaunch":false,"active":true},{"id":"demo-serum","name":"Radiance Botanical Serum","category":"Serum","price":799,"mrp":999,"stock":15,"lowStock":3,"image":"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":["Oily","Combination","Normal"],"best":true,"newLaunch":true,"active":true},{"id":"demo-moist","name":"Daily Hydration Moisturizer","category":"Moisturizer","price":599,"mrp":749,"stock":20,"lowStock":3,"image":"https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":["Dry","Normal","Combination"],"best":true,"newLaunch":false,"active":true},{"id":"demo-sunscreen","name":"Daily Shield Sunscreen","category":"Sunscreen","price":649,"mrp":799,"stock":16,"lowStock":3,"image":"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":["Oily","Dry","Combination","Normal"],"best":false,"newLaunch":true,"active":true},{"id":"demo-mask","name":"Purifying Botanical Face Mask","category":"Face Mask","price":549,"mrp":699,"stock":12,"lowStock":3,"image":"https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":["Oily","Combination"],"best":false,"newLaunch":false,"active":true},{"id":"demo-hair","name":"Botanical Hair Care Oil","category":"Hair Care","price":499,"mrp":649,"stock":14,"lowStock":3,"image":"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":[],"best":false,"newLaunch":false,"active":true},{"id":"demo-body","name":"Silk Touch Body Lotion","category":"Body Care","price":449,"mrp":599,"stock":22,"lowStock":3,"image":"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":[],"best":false,"newLaunch":false,"active":true},{"id":"demo-night","name":"Overnight Nourish Night Cream","category":"Night Cream","price":749,"mrp":949,"stock":10,"lowStock":3,"image":"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700","description":"Sample catalogue listing. Replace with your final product details before selling.","benefits":"Sample product benefit — update after formula and claim review.","ingredients":"Add the final verified ingredient list before selling.","usage":"Follow the final product label directions.","skinTypes":["Dry","Normal","Sensitive"],"best":false,"newLaunch":true,"active":true}];
+const STARTER_CATEGORIES=[{"name":"Face Wash","icon":"◌","active":true},{"name":"Face Cream","icon":"▱","active":true},{"name":"Serum","icon":"♢","active":true},{"name":"Moisturizer","icon":"◉","active":true},{"name":"Sunscreen","icon":"☼","active":true},{"name":"Face Mask","icon":"◍","active":true},{"name":"Hair Care","icon":"❀","active":true},{"name":"Body Care","icon":"◇","active":true},{"name":"Night Cream","icon":"☾","active":true}];
+let auth=null,db=null,storage=null,store={},active='dashboard',orderListener=null,currentUser=null,currentRole='staff',currentPermissions={},adminUsers={};
+const $=id=>document.getElementById(id);
+
+function init(){try{
+ firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.database();storage=firebase.storage();
+ auth.onAuthStateChanged(async u=>{
+  currentUser=u;$('state').textContent=u?u.email:'Not signed in';
+  $('loginBox').classList.toggle('hidden',!!u);$('app').classList.toggle('hidden',!u);
+  if(!u)return;
+  try{
+   if(u.uid===ADMIN_UID){currentRole='superadmin';currentPermissions={all:true};}
+   else{const snap=await db.ref('adminUsers/'+u.uid).once('value');const profile=snap.val();
+    if(!profile||profile.active!==true){$('msg').textContent='Account inactive. Contact Super Admin.';await auth.signOut();return;}
+    currentRole=profile.role||'staff';currentPermissions=profile.permissions||{};window.currentProfile=profile;
+   }
+   if(currentRole==='superadmin'){
+    const snap=await db.ref('store').once('value');const v=snap.val()||{};const jobs=[];
+    if(!Array.isArray(v.products)||!v.products.length)jobs.push(db.ref('store/products').set(STARTER_PRODUCTS));
+    if(!Array.isArray(v.categories)||!v.categories.length)jobs.push(db.ref('store/categories').set(STARTER_CATEGORIES));
+    await Promise.all(jobs);
+   }
+   db.ref('store').on('value',snap=>{store=snap.val()||{};tab(active)});
+   $('state').textContent=(u.email||'User')+' · '+currentRole.toUpperCase();tab('dashboard');
+  }catch(e){$('msg').textContent='Access check failed: '+e.message;await auth.signOut();}
+ });
+ }catch(e){$('msg').textContent='Firebase setup error: '+e.message}}
+function login(){if(!auth)return $('msg').textContent='Firebase is not initialized.';auth.signInWithEmailAndPassword($('email').value,$('password').value).catch(e=>$('msg').textContent=e.message)}
+function logout(){if(auth)auth.signOut()}
+function allowed(section){return currentRole==='superadmin'||currentPermissions[section]===true||currentPermissions.all===true}
+function guard(section){if(!allowed(section)){alert('You do not have permission to access this section.');tab('dashboard');return false}return true}
+function save(path,val){return db.ref('store/'+path).set(val).then(()=>alert('Saved. Customer website will update.')).catch(e=>alert('Save failed: '+e.message))}
+
+function tab(t,b){active=t;document.querySelectorAll('aside button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');
+ const map={products:'products',categories:'categories',banners:'banners',stories:'stories',offers:'offers',orders:'orders',customers:'customers',content:'content',users:'users',settings:'settings'};
+ if(map[t]&&!guard(map[t]))return;let c=$('content');
+ if(t==='dashboard'){
+ const cards=[
+  ['products','package','Products','Add, edit products, prices, discounts and stock'],
+  ['categories','grid-2x2','Categories','Add, edit, reorder and manage categories'],
+  ['banners','image','Hero Banners & Home','Upload banners and edit homepage content'],
+  ['stories','video','Stories & Videos','Manage creator videos and customer stories'],
+  ['offers','tag','Offers & Coins','Manage discounts, coupons and coin settings'],
+  ['orders','shopping-bag','Orders','View orders and update order status'],
+  ['customers','users','Customers','Customer profiles and purchase records'],
+  ['content','file-text','Pages & FAQ','About Us, Our Journey, FAQ and policies'],
+  ['users','user-cog','Staff & Sellers','Create accounts and control permissions'],
+  ['settings','settings','Store Settings','Contact details and store configuration']
+ ];
+ const available=cards.filter(x=>allowed(x[0]));
+ c.innerHTML=`<div class="dash-welcome"><div><span class="dash-eyebrow">LAYLA STORE MANAGEMENT</span><h2>Welcome, ${currentRole==='superadmin'?'Super Admin':'Team Member'}</h2><p class="muted">Choose any section below to manage your store.</p></div><span class="role-pill">${esc(currentRole.toUpperCase())}</span></div>
+ <div class="grid dash-stats"><div class="stat">Products<strong>${(store.products||[]).length}</strong></div><div class="stat">Categories<strong>${(store.categories||[]).length}</strong></div><div class="stat">Stories<strong>${(store.stories||[]).length}</strong></div><div class="stat">Low Stock<strong>${(store.products||[]).filter(p=>Number(p.stock||0)<=Number(p.lowStock||3)).length}</strong></div></div>
+ <div class="dash-section-title"><h3>All Management Sections</h3><span>${available.length} sections available</span></div>
+ <div class="dashboard-cards">${available.map(x=>`<button class="dashboard-card" onclick="tab('${x[0]}')"><span class="dashboard-icon"> <i class="dash-symbol">${x[1]}</i> </span><span class="dashboard-card-title">${x[2]}</span><span class="dashboard-card-desc">${x[3]}</span><span class="dashboard-open">Open section →</span></button>`).join('')}</div>
+ <div class="card dash-note"><b>Access & security</b><p class="muted">Your ${esc(currentRole)} account only sees sections allowed by Super Admin.</p></div>`;
+ }
+ if(t==='products')productsUI(c);if(t==='categories')catsUI(c);if(t==='banners')homeUI(c);if(t==='stories')storiesUI(c);if(t==='offers')offersUI(c);if(t==='orders')ordersUI(c);
+ if(t==='users')usersUI(c);if(t==='customers')customersUI(c);if(t==='content')contentUI(c);if(t==='settings')settingsUI(c);
+}
+function listing(title,a,fn){return `<h3 style="font-weight:400">${title}</h3>${a.map((x,i)=>`<div class="item"><span>${esc(x.name||x.customerName||x.title||'Item')} <small class="muted">${x.active===false?'(hidden)':''}</small></span><button class="btn alt" onclick="${fn}(${i})">Delete</button></div>`).join('')||'<p class="muted">Nothing added yet.</p>'}`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let editingProductIndex=-1;
+function productsUI(c){
+ if(currentRole==='seller'){sellerProductsUI(c);return}
+ let a=store.products||[];
+ c.innerHTML=`<h2>Products</h2>
+ <div class="card">
+ <div class="section-title">${editingProductIndex<0?'Add New Product':'Edit Product'}</div>
+ <div class="grid">
+ <input id="pn" class="field" placeholder="Product name">
+ <select id="pc" class="field"><option value="">Select Product Category</option>${(store.categories||[]).map(x=>{const n=typeof x==='string'?x:x.name;return `<option value="${esc(n)}">${esc(n)}</option>`}).join('')}</select>
+ <input id="pp" class="field" type="number" min="0" placeholder="Selling price">
+ <input id="pm" class="field" type="number" min="0" placeholder="MRP">
+ <input id="ps" class="field" type="number" min="0" placeholder="Stock quantity">
+ <input id="pl" class="field" type="number" min="0" placeholder="Low stock alert (e.g. 3)">
+ <input id="pi" class="field" placeholder="Product image URL"><label class="muted">Upload product image · 1080 × 1080 px · max 5 MB</label><input id="pfile" class="field" type="file" accept="image/*" onchange="uploadImage(this,'products')"><div id="pPreview"></div>
+ <input id="po" class="field" placeholder="Offer text">
+ <input id="pt" class="field" placeholder="Skin types, comma separated">
+ <input id="pbene" class="field" placeholder="Benefits">
+ <input id="ping" class="field" placeholder="Ingredients">
+ <input id="puse" class="field" placeholder="How to use">
+ <textarea id="pd" class="field" placeholder="Product description"></textarea>
+ </div>
+ <label><input id="pb" type="checkbox"> Best Seller</label>　
+ <label><input id="pnew" type="checkbox"> New Launch</label>
+ <p><button class="btn" id="productSaveBtn" onclick="addProduct()">Save Product</button>
+ <button class="btn alt" onclick="resetProductForm()">Clear Form</button></p>
+ </div>
+ <div class="card"><div class="section-title">Product Catalogue · ${a.length} items</div>
+ ${a.map((x,i)=>`<div class="item"><span><b>${esc(x.name||'Unnamed product')}</b><br><small class="muted">₹${Number(x.price)||0} · ${esc(x.category||'Uncategorised')} · Stock ${Number(x.stock)||0}</small></span><span><button class="btn alt" onclick="editProduct(${i})">Edit</button><button class="btn danger" onclick="delProduct(${i})">Delete</button></span></div>`).join('')||'<p class="muted">No products added yet.</p>'}
+ </div>`;
+}
+function resetProductForm(){editingProductIndex=-1;productsUI($('content'))}
+function editProduct(i){
+ const p=(store.products||[])[i];if(!p)return;
+ editingProductIndex=i;productsUI($('content'));
+ $('pn').value=p.name||'';if(p.category&&!Array.from($('pc').options).some(o=>o.value===p.category))$('pc').add(new Option(p.category,p.category));$('pc').value=p.category||'';$('pp').value=p.price??'';$('pm').value=p.mrp??'';
+ $('ps').value=p.stock??0;$('pl').value=p.lowStock??3;$('pi').value=p.image||'';$('po').value=p.offer||'';
+ $('pt').value=(p.skinTypes||[]).join(', ');$('pbene').value=p.benefits||'';$('ping').value=p.ingredients||'';
+ $('puse').value=p.usage||'';$('pd').value=p.description||'';$('pb').checked=!!p.best;$('pnew').checked=!!p.newLaunch;
+ $('productSaveBtn').textContent='Update Product';window.scrollTo({top:0,behavior:'smooth'});
+}
+function addProduct(){
+ if(!$('pn').value.trim()||$('pp').value==='')return alert('Enter product name and selling price.');
+ let a=[...(store.products||[])],old=editingProductIndex>=0?a[editingProductIndex]:null;
+ const item={id:old?.id||'p'+Date.now(),name:$('pn').value.trim(),category:$('pc').value.trim(),price:+$('pp').value,mrp:+$('pm').value||0,stock:+$('ps').value||0,lowStock:+$('pl').value||3,image:$('pi').value.trim(),offer:$('po').value.trim(),skinTypes:$('pt').value.split(',').map(x=>x.trim()).filter(Boolean),benefits:$('pbene').value,ingredients:$('ping').value,usage:$('puse').value,description:$('pd').value,best:$('pb').checked,newLaunch:$('pnew').checked,active:old?.active!==false};
+ if(editingProductIndex>=0)a[editingProductIndex]=item;else a.push(item);
+ editingProductIndex=-1;save('products',a);
+}
+function delProduct(i){if(!confirm('Delete this product?'))return;let a=[...(store.products||[])];a.splice(i,1);save('products',a)}
+let editingCategoryIndex=-1;
+function catsUI(c){
+ const a=store.categories||[];
+ c.innerHTML=`<h2>Category Management</h2><div class="card"><h3>${editingCategoryIndex<0?'Add New Category':'Edit Existing Category'}</h3>
+ <input id="cn" class="field" placeholder="Category name">
+ <input id="ci" class="field" placeholder="Icon / emoji">
+ <input id="categoryImage" class="field" placeholder="Category image URL · 600 × 600 px">
+ <label class="muted">Or upload category image · 600 × 600 px recommended</label><input id="categoryFile" class="field" type="file" accept="image/*" onchange="uploadCategoryImage(this)"><div id="categoryPreview"></div>
+ <p><button class="btn" onclick="saveCategory()">${editingCategoryIndex<0?'Add Category':'Update Category'}</button><button class="btn alt" onclick="editingCategoryIndex=-1;catsUI($('content'))">Clear</button></p></div>
+ <div class="card"><h3>All Existing Categories (${a.length})</h3>${a.map((x,i)=>{const n=typeof x==='string'?x:x.name;return `<div class="item"><span><b>${esc(n)}</b><br><small class="muted">${typeof x==='string'?'Legacy category':(x.active===false?'Hidden':'Active')} · ${esc(x.icon||'')}</small></span><span><button class="btn alt" onclick="editCategory(${i})">Edit</button><button class="btn danger" onclick="delCat(${i})">Delete</button></span></div>`}).join('')||'<p class="muted">No categories yet.</p>'}</div>`;
+ if(editingCategoryIndex>=0&&a[editingCategoryIndex]){const x=a[editingCategoryIndex];$('cn').value=typeof x==='string'?x:(x.name||'');$('ci').value=x.icon||'';$('categoryImage').value=x.image||''}
+}
+function editCategory(i){editingCategoryIndex=i;catsUI($('content'))}
+async function uploadCategoryImage(input){const f=input.files&&input.files[0];if(!f)return;if(f.size>5*1024*1024)return alert('Image must be 5 MB or smaller.');try{const ref=storage.ref('categories/'+Date.now()+'_'+f.name.replace(/[^a-z0-9._-]/gi,'_'));await ref.put(f);$('categoryImage').value=await ref.getDownloadURL();$('categoryPreview').innerHTML=`<img src="${$('categoryImage').value}" style="width:100px;border-radius:12px">`}catch(e){alert('Upload failed: '+e.message)}}
+function saveCategory(){
+ const name=$('cn').value.trim();if(!name)return alert('Enter category name.');
+ const a=[...(store.categories||[])],oldName=editingCategoryIndex>=0?(typeof a[editingCategoryIndex]==='string'?a[editingCategoryIndex]:a[editingCategoryIndex].name):null;
+ const item={name,icon:$('ci').value||'◌',image:$('categoryImage').value||'',active:true};
+ if(editingCategoryIndex>=0)a[editingCategoryIndex]=item;else a.push(item);
+ const jobs=[db.ref('store/categories').set(a)];
+ if(oldName&&oldName!==name){const products=[...(store.products||[])].map(x=>x.category===oldName?{...x,category:name}:x);jobs.push(db.ref('store/products').set(products))}
+ editingCategoryIndex=-1;Promise.all(jobs).then(()=>alert('Category saved. Matching product categories updated.')).catch(e=>alert('Save failed: '+e.message));
+}
+function addCat(){saveCategory()}
+function delCat(i){const a=[...(store.categories||[])];const x=a[i];const n=typeof x==='string'?x:x.name;const used=(store.products||[]).some(p=>p.category===n);if(used&&!confirm('Products are assigned to this category. Delete category anyway? Products will keep the old category label.'))return;if(!confirm('Delete this category?'))return;a.splice(i,1);save('categories',a)}
+function homeUI(c){let s=store.settings||{};c.innerHTML=`<h2>Home Page Text</h2><div class="card"><label>Hero banner image · 1920 × 720 px</label><input id="bannerUrl" class="field" placeholder="Banner image URL" value="${esc(s.heroImage||'')}"><input id="bannerFile" class="field" type="file" accept="image/*" onchange="uploadImage(this,'banners')"><div id="bannerPreview"></div><label>Hero heading</label><input id="ht" class="field" value="${esc(s.heroTitle||'Pure Natural Skincare')}"><label>Hero subtitle (use | for line break)</label><input id="hs" class="field" value="${esc((s.heroSubtitle||'Powered by Nature|Backed by Science').replace(/\\n/g,'|'))}"><button class="btn" onclick="saveHome()">Save Home Text</button></div><div class="note">The banner artwork is a LAYLA-branded illustration by default; no third-party product photo is used.</div>`}
+function saveHome(){saveSettings({heroTitle:$('ht').value,heroSubtitle:$('hs').value.replace(/\\|/g,'\\n'),heroImage:$('bannerUrl').value})}
+function storiesUI(c){let a=store.stories||[];c.innerHTML=`<h2>Customer Stories / Videos</h2><div class="card"><input id="sn" class="field" placeholder="Customer name (with consent)"><input id="sd" class="field" placeholder="Description"><input id="st" class="field" placeholder="Thumbnail image URL"><input id="sv" class="field" placeholder="Video URL"><label><input id="ver" type="checkbox"> Verified and customer consent received</label><p><button class="btn" onclick="addStory()">Add Story</button></p></div>${listing('Current Stories',a,'delStory')}`}
+function addStory(){if(!sn.value.trim())return alert('Enter customer name or display name.');let a=store.stories||[];a.push({customerName:sn.value.trim(),description:sd.value,thumbnail:st.value,videoUrl:sv.value,verified:ver.checked,active:true});save('stories',a)}
+function delStory(i){let a=store.stories||[];a.splice(i,1);save('stories',a)}
+function offersUI(c){c.innerHTML=`<h2>Offers & Layla Coins</h2><div class="card"><label>Store-wide offer message</label><input id="ot" class="field" value="${esc(store.settings?.offerText||'Buy 2 Get 1 FREE on selected products')}"><p class="muted">Coin earning rule: ₹5 eligible spend = 1 coin. 2 coins = ₹1. Redeem only on orders ₹500+, maximum 100 coins (₹50) per order.</p><button class="btn" onclick="saveSettings({offerText:$('ot').value})">Save Offer Text</button></div>`}
+function settingsUI(c){let s=store.settings||{};c.innerHTML=`<h2>Store Settings</h2><div class="card"><input id="support" class="field" placeholder="Support contact" value="${esc(s.support||'')}"><input id="ig" class="field" placeholder="Instagram URL" value="${esc(s.instagram||'')}"><input id="fb" class="field" placeholder="Facebook URL" value="${esc(s.facebook||'')}"><input id="yt" class="field" placeholder="YouTube URL" value="${esc(s.youtube||'')}"><input id="pin" class="field" placeholder="Pinterest URL" value="${esc(s.pinterest||'')}"><input id="wa" class="field" placeholder="WhatsApp link (https://wa.me/91...)" value="${esc(s.whatsapp||'')}"><button class="btn" onclick="saveSettings({support:$('support').value,instagram:$('ig').value,facebook:$('fb').value,youtube:$('yt').value,pinterest:$('pin').value,whatsapp:$('wa').value})">Save Settings</button></div>`}
+function saveSettings(v){save('settings',{...(store.settings||{}),...v})}
+function ordersUI(c){c.innerHTML=`<h2>Orders</h2><div class="card"><div id="orderList">Loading…</div></div>`;db.ref('orders').off('value',orderListener||undefined);orderListener=db.ref('orders').on('value',s=>{let o=s.val()||{};$('orderList').innerHTML=Object.entries(o).reverse().map(([id,x])=>`<div class="item"><span>${esc(x.name||'Customer')} · ₹${Number(x.total)||0}<br><small class="muted">${esc(x.phone||'')} · ${esc(x.status||'Pending')}</small></span><select onchange="db.ref('orders/${id}/status').set(this.value)"><option ${x.status==='Pending'?'selected':''}>Pending</option><option ${x.status==='Processing'?'selected':''}>Processing</option><option ${x.status==='Shipped'?'selected':''}>Shipped</option><option ${x.status==='Delivered'?'selected':''}>Delivered</option><option ${x.status==='Cancelled'?'selected':''}>Cancelled</option></select></div>`).join('')||'No orders yet'})}
+
+
+let sellerEditingKey=null;
+async function sellerProductsUI(c){
+ const uid=currentUser.uid;const snap=await db.ref('sellerProducts/'+uid).once('value');const rows=snap.val()||{};
+ c.innerHTML=`<h2>My Seller Products</h2><div class="note">You can manage only products saved under your seller account. Store-wide catalogue publishing and approval remain controlled by Super Admin.</div><div class="card"><h3>${sellerEditingKey?'Edit':'Add'} Product</h3><input id="spName" class="field" placeholder="Product name"><select id="spCategory" class="field"><option value="">Select Category</option>${(store.categories||[]).map(x=>{const n=typeof x==='string'?x:x.name;return `<option value="${esc(n)}">${esc(n)}</option>`}).join('')}</select><div class="grid"><input id="spPrice" class="field" type="number" placeholder="Selling price ₹"><input id="spMrp" class="field" type="number" placeholder="MRP ₹"><input id="spStock" class="field" type="number" placeholder="Stock quantity"></div><input id="spImage" class="field" placeholder="Image URL"><input id="spFile" class="field" type="file" accept="image/*" onchange="uploadSellerImage(this)"><div id="spPreview"></div><textarea id="spDescription" class="field" placeholder="Product description"></textarea><button class="btn" onclick="saveSellerProduct()">Save Product</button><button class="btn alt" onclick="sellerEditingKey=null;sellerProductsUI($('content'))">Clear</button></div><div class="card"><h3>My Listings</h3>${Object.entries(rows).map(([k,x])=>`<div class="item"><span><b>${esc(x.name)}</b><br><small class="muted">₹${Number(x.price)||0} · Stock ${Number(x.stock)||0} · ${x.approval||'Pending approval'}</small></span><button class="btn alt" onclick="editSellerProduct('${k}')">Edit</button><button class="btn danger" onclick="deleteSellerProduct('${k}')">Delete</button></div>`).join('')||'<p class="muted">No seller products yet.</p>'}</div>`;
+ if(sellerEditingKey&&rows[sellerEditingKey]){const x=rows[sellerEditingKey];$('spName').value=x.name||'';$('spCategory').value=x.category||'';$('spPrice').value=x.price||'';$('spMrp').value=x.mrp||'';$('spStock').value=x.stock||'';$('spImage').value=x.image||'';$('spDescription').value=x.description||''}
+}
+async function uploadSellerImage(input){const f=input.files&&input.files[0];if(!f)return;if(f.size>5*1024*1024)return alert('Max image size is 5 MB.');try{const ref=storage.ref('sellerProducts/'+currentUser.uid+'/'+Date.now()+'_'+f.name);await ref.put(f);$('spImage').value=await ref.getDownloadURL();$('spPreview').innerHTML=`<img src="${$('spImage').value}" style="width:100px;border-radius:10px">`}catch(e){alert(e.message)}}
+async function saveSellerProduct(){const obj={name:$('spName').value.trim(),category:$('spCategory').value.trim(),price:Number($('spPrice').value),mrp:Number($('spMrp').value),stock:Number($('spStock').value),image:$('spImage').value,description:$('spDescription').value,approval:'Pending approval',sellerUid:currentUser.uid,updatedAt:Date.now()};if(!obj.name||!obj.price)return alert('Product name and price are required.');const ref=db.ref('sellerProducts/'+currentUser.uid);if(sellerEditingKey)await ref.child(sellerEditingKey).update(obj);else await ref.push({...obj,createdAt:Date.now()});sellerEditingKey=null;alert('Seller product saved. Super Admin can review it.');sellerProductsUI($('content'))}
+async function editSellerProduct(k){sellerEditingKey=k;sellerProductsUI($('content'))}
+async function deleteSellerProduct(k){if(confirm('Delete this seller product?')){await db.ref('sellerProducts/'+currentUser.uid+'/'+k).remove();sellerProductsUI($('content'))}}
+
+async function uploadImage(input,folder){const f=input.files&&input.files[0];if(!f)return;if(!storage)return alert('Firebase Storage unavailable.');if(!f.type.startsWith('image/'))return alert('Choose an image file.');if(f.size>5*1024*1024)return alert('Image must be 5 MB or smaller.');try{const ref=storage.ref(folder+'/'+Date.now()+'_'+f.name.replace(/[^a-z0-9._-]/gi,'_'));await ref.put(f);const url=await ref.getDownloadURL();if(folder==='products'){$('pi').value=url;$('pPreview').innerHTML=`<img src="${url}" style="width:110px;border-radius:12px;margin-top:8px">`}if(folder==='banners'){$('bannerUrl').value=url;$('bannerPreview').innerHTML=`<img src="${url}" style="width:100%;max-width:420px;border-radius:12px">`}}catch(e){alert('Upload failed: '+e.message)}}
+const PERM_LABELS={products:'Products',categories:'Categories',banners:'Banners & Home',stories:'Stories & Videos',offers:'Offers',orders:'Orders',customers:'Customers',content:'Pages & FAQ',settings:'Store Settings'};
+function usersUI(c){if(currentRole!=='superadmin'){c.innerHTML='<h2>Access restricted</h2><p class="note">Only Super Admin can manage accounts.</p>';return}
+ c.innerHTML=`<h2>Staff & Seller Accounts</h2><div class="note">Create separate Staff and Seller logins. Grant only required permissions. Seller workspace is restricted by role in this panel.</div><div class="card"><h3>Create Account</h3><div class="grid"><input id="newName" class="field" placeholder="Full name"><input id="newEmail" class="field" type="email" placeholder="Email"><input id="newPass" class="field" type="password" placeholder="Temporary password (min 6 chars)"><select id="newRole" class="field"><option value="staff">Staff</option><option value="seller">Seller</option></select></div><p class="section-title">Permissions</p><div class="grid">${Object.entries(PERM_LABELS).map(([k,v])=>`<label><input type="checkbox" class="perm" value="${k}"> ${v}</label>`).join('')}</div><button class="btn" onclick="createManagedUser()">Create Account</button></div><div class="card"><h3>Existing Accounts</h3><div id="managedUsers">Loading…</div></div>`;loadManagedUsers();}
+async function createManagedUser(){if(currentRole!=='superadmin')return;const name=$('newName').value.trim(),email=$('newEmail').value.trim(),password=$('newPass').value,role=$('newRole').value;if(!name||!email||password.length<6)return alert('Enter name, email and password (minimum 6 characters).');const permissions={};document.querySelectorAll('.perm:checked').forEach(x=>permissions[x.value]=true);let secondary;
+ try{secondary=firebase.apps.find(a=>a.name==='accountCreator')||firebase.initializeApp(firebaseConfig,'accountCreator');const result=await secondary.auth().createUserWithEmailAndPassword(email,password);const uid=result.user.uid;await secondary.auth().signOut();await db.ref('adminUsers/'+uid).set({name,email,role,active:true,permissions,createdAt:Date.now(),createdBy:currentUser.uid,mustChangePassword:true});alert(role+' account created. Share credentials securely.');usersUI($('content'))}catch(e){alert('Account creation failed: '+e.message);if(secondary)try{await secondary.auth().signOut()}catch(_){} }}
+async function loadManagedUsers(){const el=$('managedUsers');if(!el)return;try{const snap=await db.ref('adminUsers').once('value');adminUsers=snap.val()||{};el.innerHTML=Object.entries(adminUsers).map(([uid,u])=>`<div class="item"><span><b>${esc(u.name||u.email||uid)}</b><br><small class="muted">${esc(u.email||'')} · ${esc(u.role||'staff')} · ${u.active?'Active':'Disabled'}</small></span><span><button class="btn alt" onclick="editManagedUser('${uid}')">Permissions</button><button class="btn danger" onclick="toggleManagedUser('${uid}',${!u.active})">${u.active?'Disable':'Enable'}</button></span></div>`).join('')||'<p class="muted">No accounts created.</p>'}catch(e){el.textContent='Could not load accounts: '+e.message}}
+async function toggleManagedUser(uid,active){if(currentRole!=='superadmin')return;await db.ref('adminUsers/'+uid+'/active').set(active);loadManagedUsers()}
+async function editManagedUser(uid){const u=adminUsers[uid];if(!u)return;const value=prompt('Permissions (comma-separated): '+Object.keys(PERM_LABELS).join(', '),Object.keys(u.permissions||{}).filter(k=>u.permissions[k]).join(', '));if(value===null)return;const permissions={};value.split(',').map(x=>x.trim()).forEach(k=>{if(PERM_LABELS[k])permissions[k]=true});await db.ref('adminUsers/'+uid+'/permissions').set(permissions);loadManagedUsers()}
+function customersUI(c){c.innerHTML=`<h2>Customer Records</h2><div class="note">Customer passwords are never displayed. Records appear here only if your storefront writes customer profiles to /customers.</div><div class="card"><div id="customerList">Loading…</div></div>`;db.ref('customers').once('value').then(snap=>{const v=snap.val()||{};$('customerList').innerHTML=Object.entries(v).map(([id,x])=>`<div class="item"><span><b>${esc(x.name||x.displayName||'Customer')}</b><br><small class="muted">${esc(x.email||'')} · ${esc(x.phone||'')}</small></span></div>`).join('')||'<p class="muted">No customer records found in /customers.</p>'}).catch(e=>$('customerList').textContent=e.message)}
+function contentUI(c){const v=store.content||{};c.innerHTML=`<h2>Pages & FAQ</h2><div class="card"><label>About Us</label><textarea id="aboutText" class="field" rows="4">${esc(v.about||'')}</textarea><label>Our Journey</label><textarea id="journeyText" class="field" rows="4">${esc(v.journey||'')}</textarea><label>FAQ (one Q|A per line)</label><textarea id="faqText" class="field" rows="6">${esc(v.faq||'')}</textarea><label>Shipping</label><textarea id="shippingText" class="field" rows="3">${esc(v.shipping||'')}</textarea><label>Returns & Refunds</label><textarea id="returnsText" class="field" rows="3">${esc(v.returns||'')}</textarea><label>Privacy Policy</label><textarea id="privacyText" class="field" rows="3">${esc(v.privacy||'')}</textarea><label>Terms & Conditions</label><textarea id="termsText" class="field" rows="3">${esc(v.terms||'')}</textarea><button class="btn" onclick="saveContent()">Save Pages</button></div>`}
+function saveContent(){save('content',{about:$('aboutText').value,journey:$('journeyText').value,faq:$('faqText').value,shipping:$('shippingText').value,returns:$('returnsText').value,privacy:$('privacyText').value,terms:$('termsText').value})}
+
+init();
+</script></body></html>
