@@ -1,0 +1,1 @@
+export default function Loading(){return <main className="page"><div className="loading-surface"><span className="loading-mark">H</span><p>Preparing your HIMAYA experience…</p></div></main>}
