@@ -1,1 +1,0 @@
-import Link from 'next/link';export default function NotFound(){return <main className="page empty-state"><span className="eyebrow">HIMAYA</span><h1 className="page-title">This page has wandered off.</h1><p className="muted">The page may have moved or the link may be incorrect.</p><Link className="button-primary" href="/">Return home →</Link></main>}
